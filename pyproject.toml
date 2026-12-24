@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pirates-game"
+version = "0.1.0"
+description = "Caribbean sailing adventure built on Everwild Engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "everwild-engine @ git+https://github.com/eric-miller-1977/everwild-engine.git@b7d092b299c12194294122f03a3f35b54d02cd68",
+  "pygame>=2.6.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pirates*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
